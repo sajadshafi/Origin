@@ -1,0 +1,48 @@
+# Auto-detect text files and normalize line endings to LF in the repository.
+* text=auto eol=lf
+
+# .NET source
+*.cs        text diff=csharp
+*.csproj    text
+*.slnx      text
+*.sln       text eol=crlf
+*.props     text
+*.targets   text
+*.config    text
+
+# Web / UI source
+*.ts        text
+*.tsx       text
+*.js        text
+*.jsx       text
+*.json      text
+*.css       text
+*.html      text
+*.md        text
+*.yml       text
+*.yaml      text
+
+# Windows-specific scripts must keep CRLF
+*.ps1       text eol=crlf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# Shell scripts must keep LF
+*.sh        text eol=lf
+
+# Binary files - never diff/merge as text
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.svg       -text
+*.dll       binary
+*.exe       binary
+*.pdb       binary
+
+# Generated/vendored files - exclude from GitHub language stats and diffs
+src/Origin.UI/pnpm-lock.yaml   linguist-generated=true
+src/Origin.UI/package-lock.json linguist-generated=true
+*.min.js                        linguist-generated=true
+*.min.css                       linguist-generated=true

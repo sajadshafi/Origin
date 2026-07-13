@@ -1,0 +1,51 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="add-migration.cmd" />
+    <File Path="Add-Migration.ps1" />
+    <File Path="add-migration.sh" />
+    <File Path="CHANGELOG.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="CODE_OF_CONDUCT.md" />
+    <File Path="CONTRIBUTING.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+    <File Path="remove-migration.cmd" />
+    <File Path="Remove-Migration.ps1" />
+    <File Path="remove-migration.sh" />
+    <File Path="RepositoryModularizationProposal.md" />
+    <File Path="scripts-common.sh" />
+    <File Path="Scripts.Common.ps1" />
+    <File Path="SECURITY.md" />
+    <File Path="start-app.cmd" />
+    <File Path="Start-App.ps1" />
+    <File Path="start-app.sh" />
+    <File Path="SUPPORT.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Origin.API/Origin.API.csproj" />
+    <Project Path="src/Origin.Domain/Origin.Domain.csproj" />
+    <Project Path="src/Origin.Infrastructure/Origin.Infrastructure.csproj" />
+    <Project Path="src/Origin.SharedKernel/Origin.SharedKernel.csproj" />
+    <Project Path="src/Origin.UI/Origin.UI.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/aspire/">
+    <Project Path="aspire/Origin.AppHost/Origin.AppHost.csproj" />
+    <Project Path="aspire/Origin.ServiceDefaults/Origin.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Origin.API.UnitTests/Origin.API.UnitTests.csproj" />
+    <Project Path="tests/Origin.Domain.UnitTests/Origin.Domain.UnitTests.csproj" />
+    <Project Path="tests/Origin.FunctionalTests/Origin.FunctionalTests.csproj" />
+    <Project Path="tests/Origin.Infrastructure.UnitTests/Origin.Infrastructure.UnitTests.csproj" />
+    <Project Path="tests/Origin.IntegrationTests/Origin.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,31 @@
+<Project>
+
+  <!--
+    Template metadata. This is the single place a repository created from this template
+    needs to touch by hand if it does not use scripts/Rename-Template.ps1 - everything else
+    (namespaces, project names, folder names) is renamed by that script. See docs/Rename.md.
+  -->
+  <PropertyGroup>
+    <ProductName>Origin</ProductName>
+    <Company>Origin Contributors</Company>
+    <Authors>Origin Contributors</Authors>
+    <RepositoryUrl>https://github.com/your-org/origin</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);NU1903</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+</Project>

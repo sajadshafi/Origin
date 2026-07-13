@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Origin Contributors",
+  "classifications": [ "Web", "WebAPI", "Vertical Slice Architecture" ],
+  "identity": "Origin.ProjectTemplate",
+  "name": "Origin - Vertical Slice Architecture Template",
+  "shortName": "origin",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "symbols": {
+    "ApiStyle": {
+      "type": "parameter",
+      "datatype": "choice",
+      "isRequired": true,
+      "displayName": "API style",
+      "description": "Which ASP.NET Core presentation style to generate the sample Todo feature with. Both styles sit on the identical Domain/Handler/Result/validation pipeline - only the HTTP-facing layer differs.",
+      "choices": [
+        {
+          "choice": "controller",
+          "displayName": "Controllers",
+          "description": "A single ASP.NET Core MVC controller (TodosController) for the whole Todo feature."
+        },
+        {
+          "choice": "minimal",
+          "displayName": "Minimal APIs",
+          "description": "One Minimal API IEndpoint per Todo operation (matches the rest of this template's conventions)."
+        }
+      ]
+    },
+    "UseControllers": {
+      "type": "computed",
+      "value": "(ApiStyle == \"controller\")"
+    },
+    "ApiStyleDefineConstants": {
+      "type": "generated",
+      "generator": "switch",
+      "replaces": "ORIGIN_API_STYLE_TOKEN",
+      "parameters": {
+        "evaluator": "C++",
+        "datatype": "string",
+        "cases": [
+          { "condition": "(ApiStyle == \"controller\")", "value": "USE_CONTROLLERS" },
+          { "condition": "(ApiStyle == \"minimal\")", "value": "" }
+        ]
+      }
+    },
+    "PackageManager": {
+      "type": "parameter",
+      "datatype": "choice",
+      "isRequired": true,
+      "displayName": "Package manager",
+      "description": "Which package manager Origin.AppHost uses to install/run Origin.UI (the React/Vite frontend). Only this one call site (AppHost.cs's AddExecutable command) and command examples in docs change - the frontend source itself is package-manager-agnostic.",
+      "choices": [
+        {
+          "choice": "pnpm",
+          "displayName": "pnpm",
+          "description": "This repository's own lockfile (pnpm-lock.yaml/pnpm-workspace.yaml) is committed for it."
+        },
+        {
+          "choice": "npm",
+          "displayName": "npm",
+          "description": "Ships bundled with Node.js - no extra global install required."
+        },
+        {
+          "choice": "yarn",
+          "displayName": "yarn",
+          "description": "Yarn Classic/Berry."
+        }
+      ],
+      "replaces": "pnpm"
+    }
+  },
+  "sources": [
+    {
+      "source": "./",
+      "target": "./",
+      "exclude": [
+        ".template.config/**",
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/.git/**",
+        "**/.vs/**",
+        "**/.idea/**"
+      ],
+      "modifiers": [
+        {
+          "condition": "(!UseControllers)",
+          "exclude": [ "src/Origin.API/Features/Todos/Controller/**" ]
+        },
+        {
+          "condition": "(UseControllers)",
+          "exclude": [
+            "src/Origin.API/Features/Todos/CreateTodo/CreateTodo.Endpoint.cs",
+            "src/Origin.API/Features/Todos/UpdateTodo/UpdateTodo.Endpoint.cs",
+            "src/Origin.API/Features/Todos/DeleteTodo/DeleteTodo.Endpoint.cs",
+            "src/Origin.API/Features/Todos/GetTodoById/GetTodoById.Endpoint.cs",
+            "src/Origin.API/Features/Todos/GetTodos/GetTodos.Endpoint.cs"
+          ]
+        },
+        {
+          "condition": "(PackageManager != \"pnpm\")",
+          "exclude": [
+            "src/Origin.UI/pnpm-lock.yaml",
+            "src/Origin.UI/pnpm-workspace.yaml"
+          ]
+        }
+      ]
+    }
+  ],
+  "postActions": [
+    {
+      "condition": "true",
+      "description": "Rename the generated project from 'Origin' to the name passed via -n/--name (falls back to the output folder's own name with no arguments needed - see scripts/Rename-Template.ps1 and docs/Rename.md).",
+      "actionId": "3A7C4B45-1F5D-4A30-959A-51B88E82B5D2",
+      "args": {
+        "executable": "pwsh",
+        "args": "-NoProfile -ExecutionPolicy Bypass -File scripts/Rename-Template.ps1",
+        "redirectStandardOutput": false,
+        "redirectStandardError": false
+      },
+      "manualInstructions": [
+        {
+          "text": "Run './scripts/Rename-Template.ps1' (requires PowerShell 7+/pwsh - install from https://aka.ms/powershell if this didn't run automatically, e.g. because pwsh isn't on PATH or you generated via an IDE wizard rather than the dotnet new CLI)."
+        }
+      ],
+      "continueOnError": true
+    }
+  ]
+}

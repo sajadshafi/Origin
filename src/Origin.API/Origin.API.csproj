@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>c1e6a1d0-2b1a-4f6d-9c0e-6f6b6a1d0e2b</UserSecretsId>
+    <!--
+      Controls which presentation style the sample Todo feature compiles: undefined (the
+      default, when this repo is used directly without the dotnet new template engine)
+      builds the Minimal API endpoints under Features/Todos/{Operation}/{Operation}.Endpoint.cs;
+      defining USE_CONTROLLERS builds the MVC controller at
+      Features/Todos/Controller/Todos.Controller.cs instead. Running
+      dotnet new origin with the controller api-style choice sets this automatically (see
+      .template.config/template.json) and additionally removes the unused style's files
+      entirely from the generated output; this default only matters for a raw git clone or
+      GitHub "Use this template" copy built without running the template engine.
+    -->
+    <DefineConstants>$(DefineConstants);ORIGIN_API_STYLE_TOKEN</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Origin.SharedKernel\Origin.SharedKernel.csproj" />
+    <ProjectReference Include="..\Origin.Domain\Origin.Domain.csproj" />
+    <ProjectReference Include="..\Origin.Infrastructure\Origin.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\aspire\Origin.ServiceDefaults\Origin.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <!--
+    Every handler/validator/endpoint file in Features/ relies on these being global usings
+    (Result, Error, IHandler, ApplicationDbContext, FluentValidation, Mapster, IEndpoint) -
+    that's why none of those files have their own using directives. Don't remove an entry
+    here without adding explicit usings to every file that needs it.
+  -->
+  <ItemGroup>
+    <Using Include="Origin.API.Abstractions" />
+    <Using Include="Origin.API.Extensions" />
+    <Using Include="Origin.Infrastructure.Authentication" />
+    <Using Include="Origin.Infrastructure.Persistence" />
+    <Using Include="Origin.SharedKernel.Abstractions" />
+    <Using Include="Origin.SharedKernel.Pagination" />
+    <Using Include="Origin.SharedKernel.Results" />
+    <Using Include="FluentValidation" />
+    <Using Include="Mapster" />
+    <Using Include="Microsoft.AspNetCore.Mvc" />
+    <Using Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Mapster" />
+    <PackageReference Include="Mapster.DependencyInjection" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+  </ItemGroup>
+
+</Project>

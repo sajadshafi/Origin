@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: false
+  msw: false
+onlyBuiltDependencies:
+  - esbuild
+  - msw

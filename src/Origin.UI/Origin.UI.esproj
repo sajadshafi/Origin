@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.5984942">
+
+  <PropertyGroup>
+    <StartupCommand>npm run dev</StartupCommand>
+    <BuildScript>npm run build</BuildScript>
+    <JavaScriptTestRoot>src\</JavaScriptTestRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="**" Exclude="node_modules\**;dist\**;build\**;.vs\**;.git\**" />
+  </ItemGroup>
+
+</Project>

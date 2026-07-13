@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/your-org/origin/security/advisories/new
+    about: Please report security vulnerabilities privately - see SECURITY.md, not a public issue.
+  - name: Questions and usage help
+    url: https://github.com/your-org/origin/discussions
+    about: Ask questions or discuss ideas before filing an issue.
